@@ -84,7 +84,7 @@
     <div id="alertBox" class="alert hidden"></div>
 
     <!-- BLOCO 1: LOGIN -->
-    <section id="viewLogin" class="card">
+    <section id="viewLogin" class="card hidden">
         <h2>Login</h2>
         <div class="row">
             <div>
@@ -154,7 +154,7 @@
     </section>
 
     <!-- BLOCO 3: ESTOQUE -->
-    <section id="viewEstoque" class="card">
+    <section id="viewEstoque" class="card hidden">
         <h2>Estoque</h2>
 
         <div class="mb" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -204,7 +204,63 @@
 </div>
 
 <script>
+
+    // primeira etapa
     const LS_USER = "miniapp_user";
+    const LS_SESSION = "miniapp_session";
+    const LS_ESTOQUE = "miniapp_estoque";
+
+    let modalConfirmation = null;
+
+    function showAlert(type, msg) {
+        const box = document.getElementById("alertBox"); // puxando um id que está presente no hmtl
+        box.classList.remove("hidden", "error", "success"); // removendo a classe hidden
+        if (tpe === "error") box.classList.add("error");
+        if (tpe === "success") box.classList.add("success");
+        box.innerHTML = msg
+    }
+
+    function hideAlert() {
+        const box = document.getElementById("alertBox");
+        box.classList.add("hidden");
+        box.innerText = "";
+        box.classList.remove("error", "success");
+    }
+
+    function markError(id) {
+        document.getElementById(id).classList.add("errorField");
+    }
+
+    function clearFieldErrors(ids) {
+        ids.forEach(id => document.getElementById(id).classList.remove("errorField"));
+    }
+
+    // segunda etapa
+    function mostrarTela(tela) {
+        hideAlert();
+
+        document.getElementById("viewLogin").classList.add("hidden");
+        document.getElementById("viewCadastro").classList.add("hidden");
+        document.getElementById("viewEstoque").classList.add("hidden");
+
+        if(tela === "login") document.getElementById("viewLogin").classList.remove("hidden");
+        if(tela === "cadastro") document.getElementById("viewCadastro").classList.remove("hidden");
+        if(tela === "estoque") document.getElementById("viewEstoque").classList.remove("hidden");
+
+        document.getElementById("btnLogout").classList.toggle("hidden", tela !== "estoque");
+
+        if(tela === "cadastro") atualizarChecklistSenha();
+    }
+
+    function setUser(user) {
+        localStorage.setItem(LS_USER, JSON.stringify(user));
+    }
+
+    function getUser() {
+        const raw = localStorage.getItem(LS_SESSION);
+        return raw ? JSON.parse(raw) : null; // se raw conter algo, retornar a LS_SESSION (string) em JSON, senão retornar null
+    }
+
 </script>
 
 <script>
