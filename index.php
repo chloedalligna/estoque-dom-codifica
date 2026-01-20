@@ -84,7 +84,7 @@
     <div id="alertBox" class="alert hidden"></div>
 
     <!-- BLOCO 1: LOGIN -->
-    <section id="viewLogin" class="card hidden">
+    <section id="viewLogin" class="card">
         <h2>Login</h2>
         <div class="row">
             <div>
@@ -154,7 +154,7 @@
     </section>
 
     <!-- BLOCO 3: ESTOQUE -->
-    <section id="viewEstoque" class="card hidden">
+    <section id="viewEstoque" class="card">
         <h2>Estoque</h2>
 
         <div class="mb" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
@@ -202,6 +202,10 @@
         </div>
     </div>
 </div>
+
+<script>
+    const LS_USER = "miniapp_user";
+</script>
 
 <script>
     /*
